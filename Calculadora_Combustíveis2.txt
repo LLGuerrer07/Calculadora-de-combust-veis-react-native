@@ -1,0 +1,29 @@
+import React, { useState} from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+
+export default function App() {
+    const [alcool, setAlcool] = useState('')
+    const [gasolina, setGasolina] = useState('')
+    const [resultado, setResultado] = useState('')
+}
+
+const calcular = () => {
+    if (!alcool || !gasolina) return Alert.alert('Atenção', 'Preencha os preços!')
+
+    const a = parseFloat(alccol)
+    const g = parseFloat(gasolina)
+
+    if (g === 0) return Alert.alert('Erro', 'Gasolina não pode ser Zero!')
+
+    const razao = a / g
+    setResultado(razao < 0.7? "Álcool compensa" : 'Gasolina compensa')
+
+}
+
+
+const styles = StyleSheet.create({
+    container:{flex: 1, 
+        justifyContent: 'center',
+    padding: 20,
+backgroundColor: '#f8f8f8'
+}})
